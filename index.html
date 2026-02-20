@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FinTrack</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="landing">
+
+  <header>
+    <div class="logo">
+      <img src="logo.png">
+      <h2>FinTrack</h2>
+    </div>
+    <button onclick="openSignup()">Sign Up</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Track & Grow Your Finances Smarter</h1>
+      <p>Manage income and expenses easily using our smart dashboard.</p>
+      <button onclick="openSignup()">Start Free</button>
+    </div>
+    <div class="hero-image">
+      <img src="hero.png">
+    </div>
+  </section>
+
+</div>
+
+
+<!-- ===== SIGNUP MODAL (Hidden by default) ===== -->
+<div id="signupModal" class="modal hidden">
+  <div class="modal-box">
+    <h2>Create Account</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="createAccount()">Create Account</button>
+  </div>
+</div>
+
+
+<!-- ===== DASHBOARD (Hidden by default) ===== -->
+<div id="dashboard" class="hidden">
+
+  <div class="container">
+
+    <h2>Finance Dashboard</h2>
+
+    <div class="card">
+      <h3>Current Balance</h3>
+      ₹ <span id="balance">0</span>
+    </div>
+
+    <div class="card">
+      <h3>Add Transaction</h3>
+      <input type="text" id="desc" placeholder="Description">
+      <input type="number" id="amount" placeholder="Amount">
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <button onclick="addTransaction()">Add</button>
+    </div>
+
+    <div class="summary">
+      <div class="incomeBox">
+        <h4>Total Income</h4>
+        ₹ <span id="income">0</span>
+      </div>
+      <div class="expenseBox">
+        <h4>Total Expense</h4>
+        ₹ <span id="expense">0</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Spending Chart</h3>
+      <canvas id="chart"></canvas>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</div>
+
+
+</body>
+</html>
